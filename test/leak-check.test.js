@@ -31,3 +31,29 @@ test('flags pages without meta', () => {
 test('ignores site-level pages', () => {
   assert.deepEqual(findLeaks(site({ '404.html': '<html></html>', 'index.html': '<meta http-equiv="refresh">' })), [])
 })
+
+test('search-index.js passes when all indexed URLs match public pages', () => {
+  const index = { store: { documents: { 1: { url: '/a/index.html' } } } }
+  const dir = site({
+    'a/index.html': meta('public'),
+    'search-index.js': `antoraSearch.initSearch(lunr, ${JSON.stringify(index)})`
+  })
+  assert.deepEqual(findLeaks(dir), [])
+})
+
+test('search-index.js flags URLs pointing to unpublished pages', () => {
+  const index = { store: { documents: { 1: { url: '/a/index.html' }, 2: { url: '/a/secret.html' } } } }
+  const dir = site({
+    'a/index.html': meta('public'),
+    'search-index.js': `antoraSearch.initSearch(lunr, ${JSON.stringify(index)})`
+  })
+  assert.deepEqual(findLeaks(dir), ['search-index.js:/a/secret.html'])
+})
+
+test('search-index.js flags unparseable index file', () => {
+  const dir = site({
+    'a/index.html': meta('public'),
+    'search-index.js': 'not valid search index'
+  })
+  assert.deepEqual(findLeaks(dir), ['search-index.js (unparseable)'])
+})

@@ -2,7 +2,9 @@
   "name": "xpo-docs-hub",
   "private": true,
   "type": "commonjs",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "test": "node --test",
     "build:internal": "antora generate --fetch antora-playbook.internal.yml",
@@ -10,6 +12,7 @@
   },
   "dependencies": {
     "@antora/cli": "3.1.10",
+    "@antora/lunr-extension": "1.0.0-alpha.13",
     "@antora/site-generator": "3.1.10",
     "js-yaml": "4.1.0",
     "mermaid": "^11.4.0"

@@ -12,12 +12,34 @@ function walk (dir, base = dir) {
   })
 }
 
+function findSearchIndexLeaks (dir, htmlFiles) {
+  const indexPath = path.join(dir, 'search-index.js')
+  if (!fs.existsSync(indexPath)) return []
+  const content = fs.readFileSync(indexPath, 'utf8')
+  const match = content.match(/^antoraSearch\.initSearch\(lunr,\s*(\{[\s\S]*\})\)\s*$/)
+  if (!match) return ['search-index.js (unparseable)']
+  let data
+  try {
+    data = JSON.parse(match[1])
+  } catch {
+    return ['search-index.js (unparseable)']
+  }
+  const published = new Set(htmlFiles.map((rel) => '/' + rel))
+  const leaks = []
+  for (const doc of Object.values(data.store?.documents || {})) {
+    if (!published.has(doc.url)) leaks.push(`search-index.js:${doc.url}`)
+  }
+  return leaks
+}
+
 function findLeaks (dir) {
-  return walk(dir).filter((rel) => {
+  const htmlFiles = walk(dir)
+  const htmlLeaks = htmlFiles.filter((rel) => {
     if (SITE_PAGES.has(rel)) return false
     const html = fs.readFileSync(path.join(dir, rel), 'utf8')
     return !/<meta name="page-visibility" content="public">/.test(html)
   })
+  return htmlLeaks.concat(findSearchIndexLeaks(dir, htmlFiles))
 }
 
 if (require.main === module) {

@@ -1,0 +1,29 @@
+/* ui/css/search-extras.css */
+.navbar-brand {
+  padding-right: 1rem;
+}
+
+#search-field {
+  position: relative;
+}
+
+@media screen and (min-width: 769px) {
+  .navbar-brand .navbar-item.search {
+    margin-right: 0;
+  }
+
+  #search-input {
+    width: 240px;
+  }
+}
+
+@media screen and (max-width: 540px) {
+  #search-field .filter {
+    display: none;
+  }
+
+  #search-field.has-filter > input {
+    border-right: 1px solid #dbdbdb;
+    border-radius: 0.1em;
+  }
+}

@@ -12,4 +12,26 @@
     mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
   }
 </script>
+<script>
+  document.addEventListener('keydown', function (e) {
+    var input = document.getElementById('search-input');
+    if (!input || input.disabled) return;
+    var key = e.key;
+    var isModK = (e.ctrlKey || e.metaKey) && key.toLowerCase() === 'k';
+    var isSlash = key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey;
+    if (!isModK && !isSlash) return;
+    if (isSlash) {
+      var path = typeof e.composedPath === 'function' ? e.composedPath() : [e.target];
+      var inEditable = path.some(function (el) {
+        if (!el || !el.tagName) return false;
+        var tag = el.tagName.toUpperCase();
+        return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || tag === 'COMENTARIO-COMMENTS' || el.isContentEditable;
+      });
+      if (inEditable) return;
+    }
+    e.preventDefault();
+    input.focus();
+    input.select();
+  });
+</script>
 <footer class="footer"><p>XPO Docs Hub</p></footer>
