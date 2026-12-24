@@ -5,11 +5,11 @@ Multi-repo Antora documentation hub with self-hosted Comentario feedback loop.
 ## Structure
 
 - `components.yml` — component-to-repo registry and feedback modes (`triage` default, `direct` opt-in)
-- `antora-playbook.public.yml` / `antora-playbook.internal.yml` — public and internal Antora playbooks
+- `antora-playbook.public.yml` / `antora-playbook.internal.yml` — public and internal Antora playbooks (with `@antora/lunr-extension` offline search for `en` and `de`)
 - `lib/visibility-filter.js` — Antora extension filtering out non-`public` pages and downgrading xrefs to internal pages
-- `scripts/leak-check.js` — post-build HTML check ensuring every public page has `<meta name="page-visibility" content="public">`
+- `scripts/leak-check.js` — post-build HTML and `search-index.js` check ensuring only `public` pages are published or indexed
 - `scripts/md2adoc.js` — Markdown-to-AsciiDoc conversion helper (`kramdoc` + `xref:` link rewriting)
-- `ui/` — supplemental UI partials (`head-meta.hbs`, `footer-content.hbs`, `css/feedback.css`)
+- `ui/` — supplemental UI partials (`header-content.hbs`, `head-meta.hbs`, `footer-content.hbs`, `css/feedback.css`, `css/search-extras.css`)
 - `bridge/` — `comentario-bridge` service (webhook HMAC verification, GitHub App issue creation, status write-back)
 - `mcp/` — `comentario-mcp` stdio MCP server for agent comment triage and moderation
 

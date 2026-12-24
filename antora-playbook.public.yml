@@ -14,7 +14,10 @@ content:
     - { url: https://github.com/tradmangh/windy-api-client.git,       start_path: docs, branches: main }
     - { url: https://github.com/tradmangh/at-xpo-windy-mcpserver.git, start_path: docs, branches: main }
 antora:
-  extensions: [./lib/visibility-filter.js]
+  extensions:
+    - ./lib/visibility-filter.js
+    - require: '@antora/lunr-extension'
+      languages: [en, de]
 asciidoc:
   extensions: [./lib/mermaid-block.js]
 ui:
